@@ -31,14 +31,14 @@ ON CONFLICT (id) DO UPDATE SET
   especialidad_id = EXCLUDED.especialidad_id;
 
 INSERT INTO cita (id, fecha, hora, paciente, medico_id) VALUES
-  (10, '2026-12-02', '09:30', 'Lesly Isla Ventura', 60),
-  (20, '2026-12-03', '11:00', 'Juan Guevara Pérez', 60),
-  (30, '2026-12-04', '16:15', 'Ana Sofía Ramírez', 40),
-  (40, '2026-12-08', '09:00', 'Daniela Torres Rojas', 10),
-  (50, '2026-12-09', '10:30', 'Mateo Salazar Vega', 20),
-  (60, '2026-12-10', '14:15', 'Camila Rios Paredes', 30),
-  (70, '2026-12-11', '11:00', 'Javier Leon Campos', 40),
-  (80, '2026-12-14', '08:45', 'Lucia Flores Ramirez', 50)
+  (10, '2026-12-02', '09:30', 'Paciente de prueba 01', 60),
+  (20, '2026-12-03', '11:00', 'Paciente de prueba 02', 60),
+  (30, '2026-12-04', '16:15', 'Paciente de prueba 03', 40),
+  (40, '2026-12-08', '09:00', 'Paciente de prueba 04', 10),
+  (50, '2026-12-09', '10:30', 'Paciente de prueba 05', 20),
+  (60, '2026-12-10', '14:15', 'Paciente de prueba 06', 30),
+  (70, '2026-12-11', '11:00', 'Paciente de prueba 07', 40),
+  (80, '2026-12-14', '08:45', 'Paciente de prueba 08', 50)
 ON CONFLICT (id) DO UPDATE SET
   fecha = EXCLUDED.fecha,
   hora = EXCLUDED.hora,

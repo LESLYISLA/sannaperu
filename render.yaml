@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: sannaperu-api
+    runtime: docker
+    rootDir: sannaperu-backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: virginia
+    plan: free
+    healthCheckPath: /api/citas
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sannaperu-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: sannaperu-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: sannaperu-db
+          property: password
+
+  - type: web
+    name: sannaperu-web
+    runtime: docker
+    rootDir: sannaperu-frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: virginia
+    plan: free
+    envVars:
+      - key: API_UPSTREAM
+        fromService:
+          name: sannaperu-api
+          type: web
+          property: hostport
+
+databases:
+  - name: sannaperu-db
+    databaseName: sannaperu
+    user: sannaperu
+    region: virginia
+    plan: free
+    ipAllowList: []

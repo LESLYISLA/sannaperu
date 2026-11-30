@@ -269,7 +269,14 @@ https://github.com/Dzhonx/sannaperu-backend
 
 ## ▶️ Cómo ejecutarlo en Visual Studio Code
 
-1. Crear en pgAdmin una base de datos vacía llamada `sannaperu` (usuario `postgres`, clave `123456`, o ajustar `application.properties`).
+1. Crear en pgAdmin una base de datos vacía llamada `sannaperu`.
 2. Abrir esta carpeta en VS Code (JDK 17+ y Maven instalados; extensión *Extension Pack for Java*).
-3. En la terminal: `mvn spring-boot:run`
-4. Comprobar: http://localhost:8080/api/especialidades devuelve `[]`.
+3. Configurar `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` como variables de entorno para tu PostgreSQL local.
+4. En la terminal: `mvn spring-boot:run`
+5. Comprobar: http://localhost:8080/api/especialidades devuelve `[]`.
+
+## 🚀 Despliegue de demostración en Render
+
+El archivo `render.yaml` de la raíz del repositorio define la web, la API y una base de datos PostgreSQL. En Render, crea un Blueprint nuevo, conecta este repositorio y revisa los planes y cargos antes de confirmar. El despliegue no ejecuta `sannaperu-seed.sql`: la base de datos comienza vacía.
+
+Esta configuración es solo para demostración. La API no tiene autenticación y permite consultar y modificar citas; usa exclusivamente datos ficticios. No cargues información real de pacientes. Render asignará las credenciales de la base de datos mediante variables de entorno, no desde el repositorio. Los servicios gratuitos pueden suspenderse por inactividad y la base de datos PostgreSQL gratuita caduca a los 30 días; elige un plan con persistencia si necesitas conservarla.
