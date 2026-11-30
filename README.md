@@ -1,4 +1,4 @@
-[README (1).md](https://github.com/user-attachments/files/35647756/README.1.md)
+
 # SANNA Perú — Sistema web de agendamiento de citas médicas
 
 Prototipo académico del curso Soluciones Web y Aplicaciones Distribuidas (UPN). No es una plataforma oficial de SANNA ni de Pacífico Salud y usa solo datos de prueba.
