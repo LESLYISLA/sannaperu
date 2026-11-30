@@ -8,61 +8,131 @@
   <section class="card booking-card" aria-labelledby="booking-title">
     <div class="section-heading">
       <div>
-        <h2 id="booking-title">Datos de la cita</h2>
-        <p>Completa la información para continuar con tu reserva.</p>
+        <h2 id="booking-title">
+          @if (citaConfirmada()) { Cita confirmada }
+          @else if (resumen()) { Confirma tu cita }
+          @else { Datos de la cita }
+        </h2>
+        <p>
+          @if (citaConfirmada()) { Tu reserva quedó registrada correctamente. }
+          @else if (resumen()) { Revisa los datos antes de confirmar la reserva. }
+          @else { Completa la información para continuar con tu reserva. }
+        </p>
       </div>
-      <span class="step-badge" aria-hidden="true">01</span>
+      <span class="step-badge" aria-hidden="true">
+        @if (citaConfirmada()) { 03 } @else if (resumen()) { 02 } @else { 01 }
+      </span>
     </div>
 
     @if (mensaje(); as m) {
       <div class="alerta" [class.alerta-ok]="m.tipo === 'ok'" [class.alerta-error]="m.tipo === 'error'" role="status">{{ m.texto }}</div>
     }
 
-    <form class="booking-form" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
-      <div class="field field-wide">
-        <label for="paciente">Nombre del paciente</label>
-        <input id="paciente" type="text" formControlName="paciente" placeholder="Escribe tu nombre completo" autocomplete="name">
-        @if (form.controls.paciente.touched && form.controls.paciente.invalid) {
-          <div class="error-campo">El nombre del paciente es obligatorio</div>
-        }
+    @if (citaConfirmada(); as cita) {
+      <div class="booking-success" role="status">
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <h3>¡Tu cita está confirmada!</h3>
+        <p class="success-reference">Número de reserva: {{ cita.id }}</p>
+        <dl class="booking-details">
+          <div><dt>Paciente</dt><dd>{{ cita.paciente }}</dd></div>
+          <div><dt>Especialidad</dt><dd>{{ cita.medico.especialidad?.nombre ?? 'Sin especialidad' }}</dd></div>
+          <div><dt>Médico</dt><dd>{{ cita.medico.nombre }}</dd></div>
+          <div><dt>Fecha</dt><dd>{{ formatearFecha(cita.fecha) }}</dd></div>
+          <div><dt>Hora</dt><dd>{{ cita.hora }}</dd></div>
+        </dl>
+        <button type="button" (click)="agendarOtraCita()">Agendar otra cita</button>
       </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="esp">Especialidad</label>
-          <select id="esp" formControlName="especialidadId">
-            <option [ngValue]="0">Selecciona una especialidad</option>
-            @for (e of especialidades(); track e.id) {
-              <option [ngValue]="e.id">{{ e.nombre }}</option>
-            }
-          </select>
+    } @else {
+      @if (resumen(); as reserva) {
+        <div class="booking-review">
+          <p>Verifica que los datos sean correctos:</p>
+          <dl class="booking-details">
+            <div><dt>Paciente</dt><dd>{{ reserva.paciente }}</dd></div>
+            <div><dt>Especialidad</dt><dd>{{ reserva.especialidad }}</dd></div>
+            <div><dt>Médico</dt><dd>{{ reserva.medico.nombre }}</dd></div>
+            <div><dt>Fecha</dt><dd>{{ formatearFecha(reserva.fecha) }}</dd></div>
+            <div><dt>Hora</dt><dd>{{ reserva.hora }}</dd></div>
+          </dl>
+          <div class="form-actions">
+            <button type="button" [disabled]="guardando()" (click)="confirmar()">
+              @if (guardando()) { Guardando... } @else { Confirmar cita }
+            </button>
+            <button class="button-secondary" type="button" [disabled]="guardando()" (click)="volverAEditar()">Volver a editar</button>
+          </div>
         </div>
-        <div class="field">
-          <label for="med">Médico</label>
-          <select id="med" formControlName="medicoId">
-            <option [ngValue]="0">Selecciona un médico</option>
-            @for (m of medicosFiltrados(); track m.id) {
-              <option [ngValue]="m.id">{{ m.nombre }}</option>
-            }
-          </select>
-          @if (form.controls.medicoId.touched && form.controls.medicoId.invalid) {
-            <div class="error-campo">Selecciona un médico</div>
+      } @else {
+        <form class="booking-form" [formGroup]="form" (ngSubmit)="revisar()" novalidate>
+        <div class="field field-wide">
+          <label for="paciente">Nombre del paciente</label>
+          <input id="paciente" type="text" formControlName="paciente" placeholder="Escribe tu nombre completo" autocomplete="name">
+          @if (form.controls.paciente.touched && form.controls.paciente.invalid) {
+            <div class="error-campo">El nombre del paciente es obligatorio</div>
           }
         </div>
-        <div class="field">
-          <label for="fecha">Fecha de atención</label>
-          <input id="fecha" type="date" formControlName="fecha" [min]="hoy">
-        </div>
-        <div class="field">
-          <label for="hora">Hora de atención</label>
-          <input id="hora" type="time" formControlName="hora">
-        </div>
-      </div>
 
-      <div class="form-actions">
-        <button type="submit">Confirmar cita</button>
-        <span>Te mostraremos la confirmación al completar tu reserva.</span>
-      </div>
-    </form>
+        <div class="form-grid">
+          <div class="field">
+            <label for="esp">Especialidad</label>
+            <select id="esp" formControlName="especialidadId">
+              <option [ngValue]="0">Selecciona una especialidad</option>
+              @for (e of especialidades(); track e.id) {
+                <option [ngValue]="e.id">{{ e.nombre }}</option>
+              }
+            </select>
+            @if (form.controls.especialidadId.touched && form.controls.especialidadId.invalid) {
+              <div class="error-campo">Selecciona una especialidad</div>
+            }
+          </div>
+          <div class="field">
+            <label for="med">Médico</label>
+            <select id="med" formControlName="medicoId">
+              <option [ngValue]="0">Selecciona un médico</option>
+              @for (m of medicosFiltrados(); track m.id) {
+                <option [ngValue]="m.id">{{ m.nombre }}</option>
+              }
+            </select>
+            @if (form.controls.medicoId.touched && form.controls.medicoId.invalid) {
+              <div class="error-campo">Selecciona un médico</div>
+            }
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha de atención</label>
+            <input id="fecha" type="date" formControlName="fecha" [min]="hoy">
+            @if (form.controls.fecha.touched && form.controls.fecha.hasError('required')) {
+              <div class="error-campo">Selecciona una fecha</div>
+            } @else if (form.controls.fecha.touched && form.controls.fecha.hasError('diaNoLaboral')) {
+              <div class="error-campo">La atención es de lunes a viernes</div>
+            }
+          </div>
+          <div class="field">
+            <label for="hora">Horario disponible</label>
+            <select id="hora" formControlName="hora">
+              <option [ngValue]="''">Selecciona un horario</option>
+              @for (hora of horariosDisponibles(); track hora) {
+                <option [ngValue]="hora">{{ hora }}</option>
+              }
+            </select>
+            @if (store.cargando()) {
+              <div class="field-hint">Consultando disponibilidad...</div>
+            } @else if (store.error()) {
+              <div class="error-campo">{{ store.error() }}</div>
+            } @else if (medicoSel() && fechaSel() && !horariosDisponibles().length) {
+              <div class="field-hint">No hay horarios disponibles para esta fecha.</div>
+            } @else {
+              <div class="field-hint">Turnos de 30 minutos, lunes a viernes de 08:00 a 17:00.</div>
+            }
+            @if (form.controls.hora.touched && form.controls.hora.invalid) {
+              <div class="error-campo">Selecciona un horario disponible</div>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="store.cargando()">Revisar cita</button>
+          <span>Podrás verificar los datos antes de confirmar.</span>
+        </div>
+        </form>
+      }
+    }
   </section>
 </section>

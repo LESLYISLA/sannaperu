@@ -28,7 +28,7 @@
             @for (c of store.citas(); track c.id) {
               <tr>
                 <td>{{ c.paciente }}</td>
-                <td><span class="table-tag">{{ c.medico.especialidad.nombre }}</span></td>
+                <td><span class="table-tag">{{ c.medico.especialidad?.nombre ?? 'Sin especialidad' }}</span></td>
                 <td>{{ c.medico.nombre }}</td>
                 <td>{{ c.fecha }}</td>
                 <td>{{ c.hora }}</td>

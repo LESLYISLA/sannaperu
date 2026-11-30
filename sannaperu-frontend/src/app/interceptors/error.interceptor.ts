@@ -17,6 +17,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) =>
             ? 'Los datos enviados no son válidos.'
             : err.status === 404
               ? 'El recurso solicitado no existe.'
+                : err.status === 409
+                  ? 'Ese horario acaba de ocuparse. Elige otro turno.'
               : err.status >= 500
                 ? 'Error en el servidor. Intente nuevamente.'
                 : 'No se pudo completar la operación.';

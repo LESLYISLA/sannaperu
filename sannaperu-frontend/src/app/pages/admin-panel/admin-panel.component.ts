@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { Especialidad, Medico } from '../../models/modelos';
+import { CitaService } from '../../services/cita.service';
 import { EspecialidadService } from '../../services/especialidad.service';
 import { MedicoService } from '../../services/medico.service';
 import { ApiError } from '../../interceptors/error.interceptor';
@@ -20,11 +21,20 @@ import {
 })
 export class AdminPanelComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly citaService = inject(CitaService);
   private readonly espService = inject(EspecialidadService);
   private readonly medService = inject(MedicoService);
 
   readonly especialidades = signal<Especialidad[]>([]);
   readonly medicos = signal<Medico[]>([]);
+  readonly totalCitas = signal<number | null>(null);
+  readonly busquedaMedico = signal('');
+  readonly medicosFiltrados = computed(() => {
+    const consulta = this.busquedaMedico().trim().toLocaleLowerCase('es');
+    return this.medicos().filter(medico =>
+      `${medico.nombre} ${medico.especialidad?.nombre ?? ''}`.toLocaleLowerCase('es').includes(consulta)
+    );
+  });
   readonly mensaje = signal<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
   readonly formatearId = formatearId;
   readonly maxEspecialidades = MAX_ESPECIALIDADES;
@@ -37,7 +47,17 @@ export class AdminPanelComponent implements OnInit {
     especialidadId: [0, [Validators.min(1)]]
   });
 
-  ngOnInit(): void { this.cargar(); }
+  ngOnInit(): void {
+    this.cargar();
+    this.citaService.listar().subscribe({
+      next: citas => this.totalCitas.set(citas.length),
+      error: (e: ApiError) => this.mensaje.set({ tipo: 'error', texto: e.message })
+    });
+  }
+
+  actualizarBusquedaMedico(event: Event): void {
+    this.busquedaMedico.set((event.target as HTMLInputElement).value);
+  }
 
   private cargar(): void {
     forkJoin({ esp: this.espService.listar(), med: this.medService.listar() }).subscribe({
@@ -78,7 +98,7 @@ export class AdminPanelComponent implements OnInit {
     const v = this.formMed.getRawValue();
     const esp = this.especialidades().find(e => e.id === v.especialidadId);
     if (!esp) { return; }
-    if (this.medicos().filter(medico => medico.especialidad.id === v.especialidadId).length >= MAX_MEDICOS_POR_ESPECIALIDAD) {
+    if (this.medicos().filter(medico => medico.especialidad?.id === v.especialidadId).length >= MAX_MEDICOS_POR_ESPECIALIDAD) {
       this.mensaje.set({ tipo: 'error', texto: 'Esta especialidad ya cuenta con un médico.' });
       return;
     }

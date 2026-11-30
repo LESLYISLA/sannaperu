@@ -219,16 +219,14 @@ DELETE /api/citas/{id}
 
 ## ✅ Validaciones Implementadas
 
-Antes de registrar una cita médica se valida que el nombre del paciente no esté vacío.
+Al registrar una cita se valida que:
 
-```java
-if(cita.getPaciente() == null ||
-   cita.getPaciente().isBlank()) {
+- El paciente tenga nombre y se recorten espacios al inicio y al final.
+- Se envíen una fecha, una hora y un médico existente, sin incluir un ID de cita.
+- La fecha sea de lunes a viernes y el horario esté entre las 08:00 y las 17:00.
+- El turno comience cada 30 minutos y no se superponga con otra cita del mismo médico.
 
-    throw new RuntimeException(
-        "El nombre del paciente es obligatorio");
-}
-```
+La API responde `409 Conflict` si el turno ya está ocupado y serializa las reservas por médico para evitar que dos solicitudes simultáneas ocupen el mismo horario.
 
 ---
 

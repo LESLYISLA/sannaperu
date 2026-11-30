@@ -64,10 +64,13 @@ SELECT LPAD(id::text, 4, '0') AS id,
 FROM medico
 ORDER BY id;
 
-SELECT LPAD(id::text, 4, '0') AS id,
-       fecha,
-       hora,
-       paciente,
-       LPAD(medico_id::text, 4, '0') AS medico_id
-FROM cita
+SELECT LPAD(c.id::text, 4, '0') AS id,
+       c.fecha,
+       c.hora,
+       c.paciente,
+       m.nombre AS medico,
+       e.nombre AS especialidad
+FROM cita c
+JOIN medico m ON m.id = c.medico_id
+JOIN especialidad e ON e.id = m.especialidad_id
 ORDER BY id;

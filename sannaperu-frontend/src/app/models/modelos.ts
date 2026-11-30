@@ -6,7 +6,7 @@ export interface Especialidad {
 export interface Medico {
   id?: number;
   nombre: string;
-  especialidad: Especialidad;
+  especialidad: Especialidad | null;
 }
 
 export interface Cita {

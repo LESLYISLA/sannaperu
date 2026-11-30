@@ -9,6 +9,24 @@
     <div class="alerta" [class.alerta-ok]="m.tipo === 'ok'" [class.alerta-error]="m.tipo === 'error'" role="status">{{ m.texto }}</div>
   }
 
+  <section class="admin-summary" aria-label="Resumen de la clínica">
+    <article class="summary-card">
+      <span class="summary-label">Especialidades</span>
+      <strong class="summary-value">{{ especialidades().length }}</strong>
+      <span class="summary-caption">registradas</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Equipo médico</span>
+      <strong class="summary-value">{{ medicos().length }}</strong>
+      <span class="summary-caption">médicos registrados</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Citas</span>
+      <strong class="summary-value">{{ totalCitas() ?? '—' }}</strong>
+      <span class="summary-caption">en el sistema</span>
+    </article>
+  </section>
+
   <div class="admin-grid">
     <section class="card admin-card" aria-labelledby="specialties-title">
       <div class="section-heading">
@@ -48,7 +66,7 @@
       <div class="section-heading">
         <div>
           <h2 id="doctors-title">Equipo médico</h2>
-          <p>Registra médicos y asígnalos a su especialidad.</p>
+          <p>Médicos registrados y su especialidad.</p>
         </div>
         <span class="count-badge">{{ medicos().length }}</span>
       </div>
@@ -81,14 +99,26 @@
       @if (medicos().length === 0) {
         <p class="empty-state">No hay médicos registrados.</p>
       } @else {
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th></tr></thead>
-            <tbody>
-              @for (m of medicos(); track m.id) { <tr><td>{{ formatearId(m.id) }}</td><td>{{ m.nombre }}</td><td><span class="table-tag">{{ m.especialidad.nombre }}</span></td></tr> }
-            </tbody>
-          </table>
+        <div class="admin-tools">
+          <div class="field search-field">
+            <label for="buscarMedico">Buscar médico</label>
+            <input id="buscarMedico" type="search" [value]="busquedaMedico()" (input)="actualizarBusquedaMedico($event)" placeholder="Nombre o especialidad">
+          </div>
+          <span class="search-count" aria-live="polite">{{ medicosFiltrados().length }} de {{ medicos().length }}</span>
         </div>
+
+        @if (medicosFiltrados().length === 0) {
+          <p class="empty-state">No hay médicos que coincidan con la búsqueda.</p>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th></tr></thead>
+              <tbody>
+                @for (m of medicosFiltrados(); track m.id) { <tr><td>{{ formatearId(m.id) }}</td><td>{{ m.nombre }}</td><td><span class="table-tag">{{ m.especialidad?.nombre ?? 'Sin especialidad' }}</span></td></tr> }
+              </tbody>
+            </table>
+          </div>
+        }
       }
     </section>
   </div>
