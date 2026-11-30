@@ -1,0 +1,68 @@
+<section class="page-content booking-page">
+  <header class="page-intro">
+    <span class="eyebrow">ATENCIÓN EN LÍNEA</span>
+    <h1>Agenda tu cita médica</h1>
+    <p>Elige una especialidad y encuentra el momento adecuado para tu atención.</p>
+  </header>
+
+  <section class="card booking-card" aria-labelledby="booking-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="booking-title">Datos de la cita</h2>
+        <p>Completa la información para continuar con tu reserva.</p>
+      </div>
+      <span class="step-badge" aria-hidden="true">01</span>
+    </div>
+
+    @if (mensaje(); as m) {
+      <div class="alerta" [class.alerta-ok]="m.tipo === 'ok'" [class.alerta-error]="m.tipo === 'error'" role="status">{{ m.texto }}</div>
+    }
+
+    <form class="booking-form" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      <div class="field field-wide">
+        <label for="paciente">Nombre del paciente</label>
+        <input id="paciente" type="text" formControlName="paciente" placeholder="Escribe tu nombre completo" autocomplete="name">
+        @if (form.controls.paciente.touched && form.controls.paciente.invalid) {
+          <div class="error-campo">El nombre del paciente es obligatorio</div>
+        }
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="esp">Especialidad</label>
+          <select id="esp" formControlName="especialidadId">
+            <option [ngValue]="0">Selecciona una especialidad</option>
+            @for (e of especialidades(); track e.id) {
+              <option [ngValue]="e.id">{{ e.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="med">Médico</label>
+          <select id="med" formControlName="medicoId">
+            <option [ngValue]="0">Selecciona un médico</option>
+            @for (m of medicosFiltrados(); track m.id) {
+              <option [ngValue]="m.id">{{ m.nombre }}</option>
+            }
+          </select>
+          @if (form.controls.medicoId.touched && form.controls.medicoId.invalid) {
+            <div class="error-campo">Selecciona un médico</div>
+          }
+        </div>
+        <div class="field">
+          <label for="fecha">Fecha de atención</label>
+          <input id="fecha" type="date" formControlName="fecha" [min]="hoy">
+        </div>
+        <div class="field">
+          <label for="hora">Hora de atención</label>
+          <input id="hora" type="time" formControlName="hora">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">Confirmar cita</button>
+        <span>Te mostraremos la confirmación al completar tu reserva.</span>
+      </div>
+    </form>
+  </section>
+</section>

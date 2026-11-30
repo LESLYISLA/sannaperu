@@ -1,0 +1,137 @@
+{
+  "planHash": "83b8f0f4727ff1d8bbad69f0595e6e8543e86054147bd7a74d52d037232f1558",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-30T01:50:21.6293903Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 91859,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "angular-production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E sannaperu-frontend@0.0.1 build\r\n\u003E ng build\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m  \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mmain-MAYUNV25.js\u001B[39m     \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m\u001B[36m286.66 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m74.61 kB\u001B[39m\r\n\u001B[32mpolyfills-5CFQRCPP.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m \u001B[36m34.59 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m11.33 kB\u001B[39m\r\n\u001B[32mstyles-XNO2H5O3.css\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m  \u001B[36m7.65 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m2.13 kB\u001B[39m\r\n\r\n\u001B[1m \u001B[22m                    \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m\u001B[1m328.90 kB\u001B[22m\u001B[2m | \u001B[22m               \u001B[1m88.08 kB\u001B[22m\r\n\r\nApplication bundle generation complete. [5.918 seconds]\r\n\r\nOutput location: C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend\\dist\\sannaperu-frontend\r\n\r\n",
+        "durationMs": 10100
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E sannaperu-frontend@0.0.1 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/Users/USER/OneDrive/Desktop/sannaperu-proyecto/sannaperu-frontend\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  2 passed (2)\r\n   Start at  20:50:11\r\n   Duration  474ms (transform 66%, import 23%, worker 5%, tests 5%)\r\n\r\n",
+        "durationMs": 2332,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 2,
+          "testsPassed": 2,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "api-specialties-are-unique",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 565
+      },
+      {
+        "name": "admin-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022es\u0022\u003E\n\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n  \u003Cmeta charset=\u0022utf-8\u0022\u003E\n  \u003Ctitle\u003ESanna Per\u00FA - Citas m\u00E9dicas\u003C/title\u003E\n  \u003Cbase href=\u0022/\u0022\u003E\n  \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\n  \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#f3f7fa\u0022\u003E\n  \u003Cmeta name=\u0022description\u0022 content=\u0022Agenda y administra citas m\u00E9dicas en Cl\u00EDnica Sanna Per\u00FA.\u0022\u003E\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\n\u003Cbody\u003E\n  \u003Capp-root\u003E\u003C/app-root\u003E\n\u003Cscript src=\u0022polyfills.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\n\r\n\u003E sannaperu-frontend@0.0.1 start\r\n\u003E ng serve --host 127.0.0.1 --port 4201\r\n\r\n\u001B[1m\u001B[33mComponent HMR has been enabled, see https://angular.dev/hmr for more info.\u001B[39m\u001B[22m\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m\u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m       \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m \u001B[36m89.77 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mmain.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m \u001B[36m57.57 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m  \u001B[36m9.70 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                  \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m\u001B[1m157.04 kB\u001B[22m\r\n\r\nApplication bundle generation complete. [3.662 seconds]\r\n\r\nWatch mode enabled. Watching for file changes...\r\nNOTE: Raw file sizes do not reflect development server per-request transformations.\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m4201\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 8308
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "angular-production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "api-specialties-are-unique",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "-e",
+          "(async()=\u003E{const base=\u0027http://localhost:8080/api\u0027;const response=await fetch(\u0060${base}/especialidades\u0060);if(!response.ok)throw new Error(\u0060GET failed: ${response.status}\u0060);const items=await response.json();const names=items.map(item=\u003Eitem.nombre.trim().toLocaleLowerCase(\u0027es\u0027));if(items.length!==6||new Set(names).size!==6||!names.includes(\u0027medicina general\u0027))throw new Error(\u0027Expected six unique specialties including Medicina General\u0027);const duplicate=await fetch(\u0060${base}/especialidades\u0060,{method:\u0027POST\u0027,headers:{\u0027Content-Type\u0027:\u0027application/json\u0027},body:JSON.stringify({nombre:\u0027Medicina General\u0027})});if(duplicate.status!==409)throw new Error(\u0060Expected duplicate POST to return 409, got ${duplicate.status}\u0060)})().catch(error=\u003E{console.error(error);process.exit(1)})"
+        ],
+        "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "admin-route-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4201"
+        ],
+        "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\sannaperu-proyecto\\sannaperu-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

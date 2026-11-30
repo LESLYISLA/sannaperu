@@ -1,0 +1,43 @@
+<section class="page-content">
+  <header class="page-intro">
+    <span class="eyebrow">SEGUIMIENTO</span>
+    <h1>Mis citas</h1>
+    <p>Consulta la información de tus próximas atenciones médicas.</p>
+  </header>
+
+  <section class="card data-card" aria-labelledby="appointments-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="appointments-title">Citas registradas</h2>
+        <p>Revisa los detalles o cancela una cita que ya no necesitas.</p>
+      </div>
+    </div>
+
+    @if (errorAccion()) { <div class="alerta alerta-error" role="alert">{{ errorAccion() }}</div> }
+    @if (store.cargando()) {
+      <p class="empty-state">Cargando tus citas…</p>
+    } @else if (store.error()) {
+      <div class="alerta alerta-error" role="alert">{{ store.error() }}</div>
+    } @else if (store.citas().length === 0) {
+      <p class="empty-state">Todavía no tienes citas registradas.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Paciente</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Hora</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
+          <tbody>
+            @for (c of store.citas(); track c.id) {
+              <tr>
+                <td>{{ c.paciente }}</td>
+                <td><span class="table-tag">{{ c.medico.especialidad.nombre }}</span></td>
+                <td>{{ c.medico.nombre }}</td>
+                <td>{{ c.fecha }}</td>
+                <td>{{ c.hora }}</td>
+                <td><button class="button-danger" (click)="cancelar(c.id)">Cancelar</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>

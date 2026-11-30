@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/agendar" aria-label="Sanna Perú, inicio">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-copy">
+        <strong>Sanna Perú</strong>
+        <span>Clínica y atención médica</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a routerLink="/agendar" routerLinkActive="active">Agendar cita</a>
+      <a routerLink="/mis-citas" routerLinkActive="active">Mis citas</a>
+      <a routerLink="/admin" routerLinkActive="active">Administración</a>
+    </nav>
+  </div>
+</header>
+<main class="page-shell">
+  <router-outlet />
+</main>

@@ -1,0 +1,95 @@
+<section class="page-content">
+  <header class="page-intro">
+    <span class="eyebrow">GESTIÓN DE LA CLÍNICA</span>
+    <h1>Administración</h1>
+    <p>Administra el catálogo de especialidades y el equipo médico.</p>
+  </header>
+
+  @if (mensaje(); as m) {
+    <div class="alerta" [class.alerta-ok]="m.tipo === 'ok'" [class.alerta-error]="m.tipo === 'error'" role="status">{{ m.texto }}</div>
+  }
+
+  <div class="admin-grid">
+    <section class="card admin-card" aria-labelledby="specialties-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="specialties-title">Especialidades</h2>
+          <p>Organiza las áreas de atención disponibles.</p>
+        </div>
+        <span class="count-badge">{{ especialidades().length }}</span>
+      </div>
+
+      <form class="inline-form" [formGroup]="formEsp" (ngSubmit)="guardarEspecialidad()" novalidate>
+        <div class="field">
+          <label for="nomEsp">Nombre de la especialidad</label>
+          <input id="nomEsp" type="text" formControlName="nombre" placeholder="Ej. Cardiología">
+          @if (formEsp.controls.nombre.touched && formEsp.controls.nombre.invalid) {
+            <div class="error-campo">Ingresa un nombre de 3 a 60 caracteres</div>
+          }
+        </div>
+        <button type="submit" [disabled]="especialidades().length >= maxEspecialidades">Agregar especialidad</button>
+      </form>
+
+      @if (especialidades().length === 0) {
+        <p class="empty-state">No hay especialidades registradas.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
+            <tbody>
+              @for (e of especialidades(); track e.id) { <tr><td>{{ formatearId(e.id) }}</td><td>{{ e.nombre }}</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="card admin-card" aria-labelledby="doctors-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="doctors-title">Equipo médico</h2>
+          <p>Registra médicos y asígnalos a su especialidad.</p>
+        </div>
+        <span class="count-badge">{{ medicos().length }}</span>
+      </div>
+
+      <form class="stacked-form" [formGroup]="formMed" (ngSubmit)="guardarMedico()" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nomMed">Nombre del médico</label>
+            <input id="nomMed" type="text" formControlName="nombre" placeholder="Ej. Dr. Juan Perez">
+            @if (formMed.controls.nombre.touched && formMed.controls.nombre.invalid) {
+              <div class="error-campo">El nombre es obligatorio</div>
+            }
+          </div>
+          <div class="field">
+            <label for="espMed">Especialidad</label>
+            <select id="espMed" formControlName="especialidadId">
+              <option [ngValue]="0">Selecciona una especialidad</option>
+              @for (e of especialidades(); track e.id) { <option [ngValue]="e.id">{{ e.nombre }}</option> }
+            </select>
+            @if (formMed.controls.especialidadId.touched && formMed.controls.especialidadId.invalid) {
+              <div class="error-campo">Selecciona una especialidad</div>
+            }
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Agregar médico</button>
+        </div>
+      </form>
+
+      @if (medicos().length === 0) {
+        <p class="empty-state">No hay médicos registrados.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th></tr></thead>
+            <tbody>
+              @for (m of medicos(); track m.id) { <tr><td>{{ formatearId(m.id) }}</td><td>{{ m.nombre }}</td><td><span class="table-tag">{{ m.especialidad.nombre }}</span></td></tr> }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+</section>

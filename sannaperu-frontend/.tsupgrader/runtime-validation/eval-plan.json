@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-11-30T01:47:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "webapp",
+  "setup": [
+    {
+      "command": "npm",
+      "args": [
+        "ci"
+      ],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "angular-production-build",
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "test"
+      ],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "api-specialties-are-unique",
+      "kind": "process",
+      "command": "node",
+      "args": [
+        "-e",
+        "(async()=>{const base='http://localhost:8080/api';const response=await fetch(`${base}/especialidades`);if(!response.ok)throw new Error(`GET failed: ${response.status}`);const items=await response.json();const names=items.map(item=>item.nombre.trim().toLocaleLowerCase('es'));if(items.length!==6||new Set(names).size!==6||!names.includes('medicina general'))throw new Error('Expected six unique specialties including Medicina General');const duplicate=await fetch(`${base}/especialidades`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:'Medicina General'})});if(duplicate.status!==409)throw new Error(`Expected duplicate POST to return 409, got ${duplicate.status}`)})().catch(error=>{console.error(error);process.exit(1)})"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 30
+    },
+    {
+      "name": "admin-route-serves",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": [
+        "run",
+        "start",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "4201"
+      ],
+      "url": "http://127.0.0.1:4201/admin",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}
