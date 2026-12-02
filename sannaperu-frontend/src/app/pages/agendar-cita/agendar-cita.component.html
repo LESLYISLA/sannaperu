@@ -105,18 +105,18 @@
             }
           </div>
           <div class="field">
-            <label for="hora">Horario disponible</label>
+            <label for="hora">Hora</label>
             <select id="hora" formControlName="hora">
               <option [ngValue]="''">Selecciona un horario</option>
-              @for (hora of horariosDisponibles(); track hora) {
-                <option [ngValue]="hora">{{ hora }}</option>
+              @for (turno of turnos(); track turno.hora) {
+                <option [ngValue]="turno.hora">{{ turno.hora }}{{ turno.disponible ? '' : ' - No disponible' }}</option>
               }
             </select>
             @if (store.cargando()) {
               <div class="field-hint">Consultando disponibilidad...</div>
             } @else if (store.error()) {
               <div class="error-campo">{{ store.error() }}</div>
-            } @else if (medicoSel() && fechaSel() && !horariosDisponibles().length) {
+            } @else if (medicoSel() && fechaSel() && !turnos().length) {
               <div class="field-hint">No hay horarios disponibles para esta fecha.</div>
             } @else {
               <div class="field-hint">Turnos de 30 minutos, lunes a viernes de 08:00 a 17:00.</div>

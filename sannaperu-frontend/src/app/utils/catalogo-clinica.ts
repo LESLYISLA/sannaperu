@@ -59,27 +59,42 @@ export function esDiaLaboral(fecha: string): boolean {
   return diaSemana >= 1 && diaSemana <= 5;
 }
 
-export function generarHorariosDisponibles(citas: Cita[], medicoId: number, fecha: string): string[] {
+export function generarHorariosAtencion(fecha: string): string[] {
   if (!esDiaLaboral(fecha)) { return []; }
+
+  const horarios: string[] = [];
+
+  for (let minutos = INICIO_ATENCION_MINUTOS; minutos + DURACION_CITA_MINUTOS <= FIN_ATENCION_MINUTOS; minutos += DURACION_CITA_MINUTOS) {
+    horarios.push(`${String(Math.floor(minutos / 60)).padStart(2, '0')}:${String(minutos % 60).padStart(2, '0')}`);
+  }
+
+  return horarios;
+}
+
+export function esHorarioDisponible(citas: Cita[], medicoId: number, fecha: string, hora: string): boolean {
+  const minutos = minutosDesdeMedianoche(hora);
+  if (!esDiaLaboral(fecha)
+      || !Number.isFinite(minutos)
+      || minutos < INICIO_ATENCION_MINUTOS
+      || minutos + DURACION_CITA_MINUTOS > FIN_ATENCION_MINUTOS
+      || (minutos - INICIO_ATENCION_MINUTOS) % DURACION_CITA_MINUTOS !== 0) {
+    return false;
+  }
 
   const horasOcupadas = citas
     .filter(cita => cita.medico?.id === medicoId && cita.fecha === fecha)
     .map(cita => minutosDesdeMedianoche(cita.hora));
-  const disponibles: string[] = [];
 
-  for (let minutos = INICIO_ATENCION_MINUTOS; minutos + DURACION_CITA_MINUTOS <= FIN_ATENCION_MINUTOS; minutos += DURACION_CITA_MINUTOS) {
-    const seCruzaConCita = horasOcupadas.some(horaOcupada =>
-      Number.isFinite(horaOcupada) &&
-      horaOcupada < minutos + DURACION_CITA_MINUTOS &&
-      minutos < horaOcupada + DURACION_CITA_MINUTOS
-    );
+  return !horasOcupadas.some(horaOcupada =>
+    Number.isFinite(horaOcupada) &&
+    minutos < horaOcupada + DURACION_CITA_MINUTOS &&
+    horaOcupada < minutos + DURACION_CITA_MINUTOS
+  );
+}
 
-    if (!seCruzaConCita) {
-      disponibles.push(`${String(Math.floor(minutos / 60)).padStart(2, '0')}:${String(minutos % 60).padStart(2, '0')}`);
-    }
-  }
-
-  return disponibles;
+export function generarHorariosDisponibles(citas: Cita[], medicoId: number, fecha: string): string[] {
+  return generarHorariosAtencion(fecha)
+    .filter(hora => esHorarioDisponible(citas, medicoId, fecha, hora));
 }
 
 function minutosDesdeMedianoche(hora: string): number {

@@ -8,10 +8,11 @@ import { MedicoService } from '../../services/medico.service';
 import { CitaStore } from '../../stores/cita.store';
 import { ApiError } from '../../interceptors/error.interceptor';
 import {
+  esHorarioDisponible,
   esDiaLaboral,
   filtrarEspecialidadesActivas,
   filtrarMedicosActivos,
-  generarHorariosDisponibles
+  generarHorariosAtencion
 } from '../../utils/catalogo-clinica';
 
 interface ResumenCita {
@@ -63,11 +64,14 @@ export class AgendarCitaComponent implements OnInit {
 
   readonly medicosFiltrados = computed(() =>
     this.medicos().filter(m => m.especialidad?.id === this.especialidadSel()));
-  readonly horariosDisponibles = computed(() => {
+  readonly turnos = computed(() => {
     const medicoId = this.medicoSel();
     const fecha = this.fechaSel();
     if (!medicoId || !fecha || this.store.cargando() || this.store.error()) { return []; }
-    return generarHorariosDisponibles(this.store.citas(), medicoId, fecha);
+    return generarHorariosAtencion(fecha).map(hora => ({
+      hora,
+      disponible: esHorarioDisponible(this.store.citas(), medicoId, fecha, hora)
+    }));
   });
 
   ngOnInit(): void {
@@ -99,6 +103,13 @@ export class AgendarCitaComponent implements OnInit {
         this.form.controls.hora.reset('');
         this.mensaje.set(null);
       });
+    this.form.controls.hora.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(hora => {
+        this.mensaje.set(hora && !this.horarioDisponible(hora)
+          ? { tipo: 'error', texto: 'Horario no disponible' }
+          : null);
+      });
   }
 
   revisar(): void {
@@ -109,8 +120,8 @@ export class AgendarCitaComponent implements OnInit {
     }
 
     const v = this.form.getRawValue();
-    if (!this.horariosDisponibles().includes(v.hora)) {
-      this.mensaje.set({ tipo: 'error', texto: 'Ese horario ya no está disponible. Elige otro turno.' });
+    if (!this.horarioDisponible(v.hora)) {
+      this.mensaje.set({ tipo: 'error', texto: 'Horario no disponible' });
       this.store.cargar();
       return;
     }
@@ -136,8 +147,8 @@ export class AgendarCitaComponent implements OnInit {
     const reserva = this.resumen();
     if (!reserva) { return; }
     if (this.guardando()) { return; }
-    if (!this.horariosDisponibles().includes(reserva.hora)) {
-      this.mensaje.set({ tipo: 'error', texto: 'Ese horario ya no está disponible. Elige otro turno.' });
+    if (!this.horarioDisponible(reserva.hora)) {
+      this.mensaje.set({ tipo: 'error', texto: 'Horario no disponible' });
       this.resumen.set(null);
       this.store.cargar();
       return;
@@ -186,5 +197,9 @@ export class AgendarCitaComponent implements OnInit {
       month: 'long',
       year: 'numeric'
     });
+  }
+
+  private horarioDisponible(hora: string): boolean {
+    return this.turnos().some(turno => turno.hora === hora && turno.disponible);
   }
 }

@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { Especialidad, Medico } from '../models/modelos';
 import {
   esDiaLaboral,
+  esHorarioDisponible,
   filtrarEspecialidadesActivas,
   filtrarMedicosActivos,
+  generarHorariosAtencion,
   generarHorariosDisponibles
 } from './catalogo-clinica';
 
@@ -65,5 +67,22 @@ describe('active clinic catalog', () => {
     expect(slots).toHaveLength(16);
     expect(esDiaLaboral('2026-12-05')).toBe(false);
     expect(generarHorariosDisponibles(citas, 10, '2026-12-05')).toEqual([]);
+  });
+
+  it('keeps occupied slots visible while identifying them as unavailable', () => {
+    const citas = [
+      {
+        id: 1,
+        paciente: 'Paciente',
+        fecha: '2026-12-09',
+        hora: '09:00',
+        medico: { id: 10, nombre: 'Dra. Ana', especialidad: { id: 30, nombre: 'Cardiología' } }
+      }
+    ];
+
+    expect(generarHorariosAtencion('2026-12-09')).toContain('09:00');
+    expect(esHorarioDisponible(citas, 10, '2026-12-09', '09:00')).toBe(false);
+    expect(esHorarioDisponible(citas, 10, '2026-12-09', '09:30')).toBe(true);
+    expect(esHorarioDisponible(citas, 20, '2026-12-09', '09:00')).toBe(true);
   });
 });
