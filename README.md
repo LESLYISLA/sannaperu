@@ -8,7 +8,7 @@ Prototipo académico del curso Soluciones Web y Aplicaciones Distribuidas (UPN).
 | Capa | Tecnología |
 |---|---|
 | Frontend | Angular 19 |
-| Backend | Spring Boot 4 (Java 25 LTS), Spring Data JPA |
+| Backend | Spring Boot 4 (Java 21 LTS), Spring Data JPA |
 | Base de datos | PostgreSQL 16 |
 
 ## Estructura
@@ -21,7 +21,7 @@ render.yaml           Configuración de despliegue de demostración
 
 ## Requisitos
 
-- JDK 25 LTS
+- JDK 21 LTS
 - PostgreSQL 16 y pgAdmin
 - Node.js 22
 - VS Code con *Extension Pack for Java* (o Maven instalado)
